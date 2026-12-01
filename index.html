@@ -22,10 +22,7 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   body{
     margin:0;font-family:'Inter', 'Segoe UI',system-ui,-apple-system,sans-serif;
-    background:
-      radial-gradient(circle at 10% 0%, var(--bg-grad1), transparent 40%),
-      radial-gradient(circle at 90% 20%, var(--bg-grad2), transparent 40%),
-      var(--bg);
+    background:var(--bg);
     color:var(--text); min-height:100vh; overflow-x: hidden;
   }
   *{transition:background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease, opacity .2s ease;}
@@ -269,45 +266,62 @@
   .mu-warn{margin-top:18px;padding:10px 12px;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:#fbbf24;font-size:12.5px;}
   .mu-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
 
-  /* ===== Liquid glass estilo iPhone ===== */
-  body{
+  /* ===== Liquid glass estilo iPhone (versão leve) ===== */
+  body{background:var(--bg) !important;}
+  body::before{
+    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(circle at 12% 2%, var(--bg-grad1), transparent 42%),
-      radial-gradient(circle at 92% 18%, var(--bg-grad2), transparent 40%),
-      radial-gradient(circle at 70% 85%, rgba(255,107,0,.10), transparent 45%),
-      var(--bg) !important;
-    background-attachment:fixed;
+      radial-gradient(circle at 12% 2%, rgba(255,107,0,.22), transparent 42%),
+      radial-gradient(circle at 92% 18%, rgba(239,68,68,.12), transparent 40%),
+      radial-gradient(circle at 70% 85%, rgba(255,107,0,.10), transparent 45%);
   }
-  .card, .stats-strip, .workout-item, .exercise-block, .inline-timer-wrap, .gear-btn{
-    background:linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.045)) !important;
-    backdrop-filter:blur(26px) saturate(180%); -webkit-backdrop-filter:blur(26px) saturate(180%);
-    border:1px solid rgba(255,255,255,0.14) !important;
-    box-shadow:0 10px 32px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(255,255,255,0.03) !important;
+  /* blur só nos painéis principais e pequenos; nada de blur aninhado */
+  .card, .stats-strip, .workout-item, .gear-btn{
+    background:linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04)) !important;
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,0.12) !important;
+    box-shadow:0 6px 18px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.16) !important;
   }
-  .workout-item:hover{background:linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.07)) !important;}
-  header{background:rgba(20,20,24,0.45) !important; backdrop-filter:blur(26px) saturate(180%); -webkit-backdrop-filter:blur(26px) saturate(180%); border-bottom:1px solid rgba(255,255,255,0.10);}
+  .workout-item:hover{background:linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.06)) !important;}
+  /* painéis grandes/longos: escuros e sem blur (leve ao rolar e sem ficar claro demais) */
+  .detail-card, #tab-historico .card{
+    background:rgba(18,18,22,0.78) !important; backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+  .card .card, .exercise-block{
+    background:rgba(0,0,0,0.30) !important; backdrop-filter:none; -webkit-backdrop-filter:none;
+    border:1px solid rgba(255,255,255,0.08) !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.06) !important;
+  }
+  .inline-timer-wrap{background:rgba(0,0,0,0.35) !important; backdrop-filter:none; border:1px solid rgba(255,255,255,0.10) !important;}
+  header{background:rgba(14,14,18,0.62) !important; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.08);}
   .bottom-nav{
-    background:rgba(24,24,28,0.50) !important; backdrop-filter:blur(30px) saturate(190%); -webkit-backdrop-filter:blur(30px) saturate(190%);
-    border-top:1px solid rgba(255,255,255,0.14) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);
+    background:rgba(18,18,22,0.68) !important; backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+    border-top:1px solid rgba(255,255,255,0.12) !important;
   }
   .modal{
-    background:linear-gradient(145deg, rgba(60,60,68,0.62), rgba(28,28,34,0.66)) !important;
-    backdrop-filter:blur(34px) saturate(190%); -webkit-backdrop-filter:blur(34px) saturate(190%);
-    border:1px solid rgba(255,255,255,0.16) !important; box-shadow:0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22);
+    background:linear-gradient(145deg, rgba(52,52,60,0.80), rgba(26,26,32,0.84)) !important;
+    backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+    border:1px solid rgba(255,255,255,0.14) !important; box-shadow:0 20px 50px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.18);
   }
-  .modal-bg{background:rgba(0,0,0,.5) !important;}
+  .modal-bg{background:rgba(0,0,0,.55) !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;}
   input, select{background:rgba(255,255,255,0.07) !important; border:1px solid rgba(255,255,255,0.14) !important;}
   input:focus, select:focus{border-color:var(--accent) !important; background:rgba(255,255,255,0.11) !important;}
   .chip, .mchip-edit, .btn.secondary, .pill, .rest-ctrl-btn, .metric-pill, .check-set-btn{
     background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.14);
-    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.12);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.10);
   }
   .chip.active{background:rgba(255,107,0,.22); border-color:var(--accent);}
   .metric-pill.active{background:rgba(255,107,0,.2); border-color:var(--accent);}
   .check-set-btn.checked{background:var(--green); border-color:var(--green);}
   .mchip{background:rgba(255,107,0,.16);}
-  .timer-bar{backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);}
+  /* desempenho: transições só onde importa, animação de troca de aba só com opacidade */
+  *{transition:none;}
+  button, input, select, .workout-item, .chip, .check-set-btn, .btn{transition:background-color .2s ease, border-color .2s ease, color .2s ease, transform .15s ease, opacity .2s ease;}
+  .timer-bar{transition:transform .4s cubic-bezier(0.16, 1, 0.3, 1);}
+  .modal-bg{transition:opacity .25s ease;}
+  .modal{transition:transform .3s cubic-bezier(0.34, 1.56, 0.64, 1);}
+  .inline-timer-bar{transition:none;}
+  @keyframes slideIn{from{opacity:0;}to{opacity:1;}}
   ::-webkit-scrollbar{width:8px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
 </style>
 </head>
@@ -1041,7 +1055,7 @@ function openWorkoutDetail(workoutId){
 
   section.innerHTML = `
     <button class="btn secondary btn-sm" id="back-to-list" style="margin-bottom:18px;">← Voltar aos treinos</button>
-    <div class="card">
+    <div class="card detail-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h2 style="margin:0; font-size: 20px;">${escapeHtml(w.name)}</h2>
         <div style="display:flex; gap:6px; align-items:center;">
